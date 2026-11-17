@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Catalogue - CinéTech{% endblock %}
+
+{% block body %}
+    <div class="mb-8">
+        <h1 class="text-3xl font-extrabold text-purple-950">Catalogue des films</h1>
+        <p class="text-purple-700 mt-1">{{ movies|length }} films disponibles</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for movie in movies %}
+            <div class="bg-white rounded-xl border border-purple-100 shadow-sm p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start gap-2 mb-3">
+                        <span class="text-xs font-semibold uppercase px-2.5 py-1 rounded-full bg-purple-100 text-purple-800">
+                            {{ movie.category.name ?? "Sans catégorie" }}
+                        </span>
+
+                        {% if (movie.pressRating ?? 0) >= 4.5 %}
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">
+                                ⭐ Coup de cœur
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    <h2 class="text-xl font-bold text-gray-900 mb-1">
+                        {{ movie.title|upper }}
+                    </h2>
+                    <p class="text-sm text-gray-500 mb-3">Sortie : {{ movie.releaseDate|date("Y") }} • Note : {{ movie.pressRating ?? "n.c." }}/5 • {{ movie.duration }} min</p>
+                    <p class="text-gray-600 text-sm mb-6">
+                        {{ movie.synopsis ?? "Pas de synopsis." }}
+                    </p>
+                </div>
+
+                <a
+                    href="{{ path('app_movie_show', {id: movie.id}) }}"
+                    class="w-full text-center px-4 py-2.5 rounded-lg bg-purple-600 text-white font-semibold text-sm hover:bg-purple-700"
+                >
+                    Voir les détails
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

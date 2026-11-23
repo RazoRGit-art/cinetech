@@ -7,6 +7,7 @@ use App\Entity\Movie;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 use Faker\Factory;
+use Symfony\Component\String\Slugger\AsciiSlugger;
 
 class AppFixtures extends Fixture
 {
@@ -14,24 +15,29 @@ class AppFixtures extends Fixture
     {
         $faker = Factory::create('fr_FR');
         $faker->seed(42); // jeu d'essai reproductible
+        $slugger = new AsciiSlugger('fr');
 
         $categories = [];
-        foreach (['Action', 'Science-fiction', 'Thriller', 'Comédie', 'Drame', 'Animation'] as $name) {
+        foreach (['Science-Fiction', 'Action', 'Thriller', 'Comédie', 'Drame'] as $name) {
             $category = (new Category())->setName($name);
             $manager->persist($category);
             $categories[] = $category;
         }
 
+        $prefixes = ['Le Dernier Train pour', 'L\'Ombre de', 'Les Nuits de', 'Le Secret de', 'Retour à', 'Mission', 'Il était une fois à', 'La Disparue de'];
+
         for ($i = 0; $i < 30; ++$i) {
-            $title = rtrim($faker->unique()->sentence(3), '.');
+            $title = $faker->randomElement($prefixes).' '.$faker->unique()->city();
+            $slug = $slugger->slug($title)->lower()->toString();
+
             $movie = (new Movie())
                 ->setTitle($title)
-                ->setSlug(strtolower(trim(preg_replace('/[^A-Za-z0-9]+/', '-', iconv('UTF-8', 'ASCII//TRANSLIT', $title)), '-')))
-                ->setSynopsis($faker->optional(0.9)->paragraph())
+                ->setSlug($slug)
+                ->setSynopsis($faker->realText(300))
                 ->setDuration($faker->numberBetween(80, 180))
-                ->setReleaseDate($faker->dateTimeBetween('-30 years'))
-                ->setPressRating($faker->optional(0.8)->randomFloat(1, 1, 5))
-                ->setPoster($faker->optional(0.7)->imageUrl(300, 450))
+                ->setReleaseDate(\DateTimeImmutable::createFromMutable($faker->dateTimeBetween('-30 years')))
+                ->setRating($faker->randomFloat(1, 1, 5))
+                ->setPoster('https://picsum.photos/seed/'.$slug.'/400/600')
                 ->setCategory($faker->randomElement($categories));
             $manager->persist($movie);
         }

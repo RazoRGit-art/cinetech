@@ -17,7 +17,7 @@
                             {{ movie.category.name ?? "Sans catégorie" }}
                         </span>
 
-                        {% if (movie.pressRating ?? 0) >= 4.5 %}
+                        {% if (movie.rating ?? 0) >= 4.5 %}
                             <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">
                                 ⭐ Coup de cœur
                             </span>
@@ -27,7 +27,7 @@
                     <h2 class="text-xl font-bold text-gray-900 mb-1">
                         {{ movie.title|upper }}
                     </h2>
-                    <p class="text-sm text-gray-500 mb-3">Sortie : {{ movie.releaseDate|date("Y") }} • Note : {{ movie.pressRating ?? "n.c." }}/5 • {{ movie.duration }} min</p>
+                    <p class="text-sm text-gray-500 mb-3">Sortie : {{ movie.releaseDate|date("Y") }} • Note : {{ movie.rating ?? "n.c." }}/5 • {{ movie.duration }} min</p>
                     <p class="text-gray-600 text-sm mb-6">
                         {{ movie.synopsis ?? "Pas de synopsis." }}
                     </p>

@@ -23,19 +23,20 @@ class Movie
     #[ORM\Column]
     private ?int $duration = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE)]
-    private ?\DateTimeInterface $releaseDate = null;
+    #[ORM\Column(type: Types::DATE_IMMUTABLE)]
+    private ?\DateTimeImmutable $releaseDate = null;
 
     #[ORM\Column(nullable: true)]
-    private ?float $pressRating = null;
+    private ?float $rating = null;
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $poster = null;
 
-    #[ORM\Column(length: 255, nullable: true)]
+    #[ORM\Column(length: 255)]
     private ?string $slug = null;
 
     #[ORM\ManyToOne(inversedBy: 'movies')]
+    #[ORM\JoinColumn(nullable: false)]
     private ?Category $category = null;
 
     public function getId(): ?int
@@ -79,26 +80,26 @@ class Movie
         return $this;
     }
 
-    public function getReleaseDate(): ?\DateTimeInterface
+    public function getReleaseDate(): ?\DateTimeImmutable
     {
         return $this->releaseDate;
     }
 
-    public function setReleaseDate(\DateTimeInterface $releaseDate): static
+    public function setReleaseDate(\DateTimeImmutable $releaseDate): static
     {
         $this->releaseDate = $releaseDate;
 
         return $this;
     }
 
-    public function getPressRating(): ?float
+    public function getRating(): ?float
     {
-        return $this->pressRating;
+        return $this->rating;
     }
 
-    public function setPressRating(?float $pressRating): static
+    public function setRating(?float $rating): static
     {
-        $this->pressRating = $pressRating;
+        $this->rating = $rating;
 
         return $this;
     }
@@ -120,7 +121,7 @@ class Movie
         return $this->slug;
     }
 
-    public function setSlug(?string $slug): static
+    public function setSlug(string $slug): static
     {
         $this->slug = $slug;
 

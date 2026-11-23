@@ -15,11 +15,11 @@ class Category
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 100)]
+    #[ORM\Column(length: 255)]
     private ?string $name = null;
 
     /** @var Collection<int, Movie> */
-    #[ORM\OneToMany(targetEntity: Movie::class, mappedBy: 'category')]
+    #[ORM\OneToMany(targetEntity: Movie::class, mappedBy: 'category', orphanRemoval: false)]
     private Collection $movies;
 
     public function __construct()

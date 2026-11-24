@@ -25,9 +25,17 @@
     </head>
     <body class="bg-purple-50/40 text-gray-800 min-h-screen flex flex-col">
         {# Inclusion de la navbar violet clair #}
-                
+        {{ include('_partials/_navbar.html.twig') }}
 
         <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            {% for label, messages in app.flashes %}
+                {% for message in messages %}
+                    <div class="p-4 mb-4 rounded {{ label == 'warning' ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-emerald-900' }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endfor %}
+
             {% block body %}{% endblock %}
         </main>
     </body>

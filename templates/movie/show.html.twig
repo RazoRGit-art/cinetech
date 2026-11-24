@@ -13,7 +13,15 @@
         {% endif %}
 
         <h1 class="text-2xl font-bold mt-3">{{ movie.title|upper }}</h1>
-        <p class="text-sm text-gray-500">Année : {{ movie.releaseDate|date("Y") }} — Note : {{ movie.rating ?? "n.c." }}/5 • {{ movie.duration }} min</p>
+        <p class="text-sm text-gray-500">Sortie : {{ movie.releaseDate|date('d/m/Y') }} — Note : {{ movie.rating ?? "n.c." }}/5 • {{ movie.duration }} min</p>
         <p class="mt-4 text-gray-700">{{ movie.synopsis ?? "Pas de synopsis." }}</p>
+
+        <div class="mt-6 flex gap-3">
+            <a href="{{ path('app_movie_edit', {id: movie.id}) }}" class="bg-purple-600 text-white px-4 py-2 rounded">Modifier ce film</a>
+            <form method="post" action="{{ path('app_movie_delete', {id: movie.id}) }}" onsubmit="return confirm('Supprimer définitivement ce film ?');">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ movie.id) }}">
+                <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded">Supprimer</button>
+            </form>
+        </div>
     </div>
 {% endblock %}

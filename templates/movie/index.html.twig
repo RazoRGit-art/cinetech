@@ -5,8 +5,19 @@
 {% block body %}
     <div class="mb-8">
         <h1 class="text-3xl font-extrabold text-purple-950">Catalogue des films</h1>
-        <p class="text-purple-700 mt-1">{{ movies|length }} films disponibles</p>
+        <p class="text-purple-700 mt-1">{{ movies|length }} films disponibles{% if currentCategory %} en {{ currentCategory.name }}{% endif %}</p>
     </div>
+
+    {% set btn = 'px-4 py-2 rounded-full text-sm font-semibold border' %}
+    {% set active = btn ~ ' bg-purple-600 text-white border-purple-600' %}
+    {% set idle = btn ~ ' bg-white text-purple-800 border-purple-200 hover:bg-purple-50' %}
+    <nav class="flex flex-wrap gap-2 mb-8" aria-label="Filtrer par catégorie">
+        <a href="{{ path('app_movie_index') }}" class="{{ currentCategory ? idle : active }}"{% if not currentCategory %} aria-current="page"{% endif %}>Toutes</a>
+        {% for category in categories %}
+            {% set isCurrent = currentCategory and currentCategory.id == category.id %}
+            <a href="{{ path('app_movie_by_category', {id: category.id}) }}" class="{{ isCurrent ? active : idle }}"{% if isCurrent %} aria-current="page"{% endif %}>{{ category.name }}</a>
+        {% endfor %}
+    </nav>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {% for movie in movies %}
@@ -29,7 +40,7 @@
                     </h2>
                     <p class="text-sm text-gray-500 mb-3">Sortie : {{ movie.releaseDate|date("Y") }} • Note : {{ movie.rating ?? "n.c." }}/5 • {{ movie.duration }} min</p>
                     <p class="text-gray-600 text-sm mb-6">
-                        {{ movie.synopsis ?? "Pas de synopsis." }}
+                        {{ (movie.synopsis ?? '')|slice(0, 100) ~ '...' }}
                     </p>
                 </div>
 
@@ -40,6 +51,8 @@
                     Voir les détails
                 </a>
             </div>
+        {% else %}
+            <p class="text-gray-500">Aucun film dans cette catégorie.</p>
         {% endfor %}
     </div>
 {% endblock %}

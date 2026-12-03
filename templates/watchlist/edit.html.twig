@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ item.movie.title }} - Ma watchlist{% endblock %}
+
+{% block body %}
+    <div class="page-head">
+        <h1>{{ item.movie.title|upper }}</h1>
+        <p class="tempo">Ma watchlist</p>
+    </div>
+
+    <div class="sheet">
+        {{ include('category/_form.html.twig') }}
+    </div>
+
+    <a class="back" href="{{ path('app_watchlist_index') }}">&lt; retour à ma watchlist</a>
+{% endblock %}

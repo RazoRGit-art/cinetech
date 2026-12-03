@@ -4,10 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>{% block title %}CinéTech{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        
-        {# CDN Tailwind CSS pour le design de la navbar et des cartes #}
-        <script src="https://cdn.tailwindcss.com"></script>
+        <link rel="icon" href="data:,">
 
         {% block stylesheets %}
         {% endblock %}
@@ -15,28 +12,50 @@
         {% block javascripts %}
             {% block importmap %}{{ importmap('app') }}{% endblock %}
         {% endblock %}
-
-        {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
-        {% if frankenphp_hot_reload %}
-            <meta name="frankenphp-hot-reload:url" content="{{ frankenphp_hot_reload }}">
-            <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-            <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
-        {% endif %}
     </head>
-    <body class="bg-purple-50/40 text-gray-800 min-h-screen flex flex-col">
-        {# Inclusion de la navbar violet clair #}
+    <body data-controller="clawd snake">
         {{ include('_partials/_navbar.html.twig') }}
 
-        <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            {% for label, messages in app.flashes %}
-                {% for message in messages %}
-                    <div class="p-4 mb-4 rounded {{ label == 'warning' ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-emerald-900' }}">
-                        {{ message }}
-                    </div>
+        <main>
+            {% block hero %}{% endblock %}
+            <div class="wrap content">
+                {% for label, messages in app.flashes %}
+                    {% for message in messages %}
+                        <div class="flash flash-{{ label == 'warning' ? 'warning' : 'success' }}" role="status">{{ message }}</div>
+                    {% endfor %}
                 {% endfor %}
-            {% endfor %}
-
-            {% block body %}{% endblock %}
+                {% block body %}{% endblock %}
+            </div>
+            {% block after %}{% endblock %}
         </main>
+
+        <footer><div class="wrap">CinéTech · EPSI Toulouse, B2 Fondamentaux IT</div></footer>
+
+        {# Easter egg : ↑ ↑ ↓ ↓ ← → ← → B A #}
+        <div class="clawd" data-clawd-target="sprite" role="status" hidden>
+            <svg viewBox="0 0 14 8" width="112" height="64" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="2" y="0" width="10" height="6" fill="#d97757"/>
+                <rect x="0" y="2" width="2" height="2" fill="#d97757"/>
+                <rect x="12" y="2" width="2" height="2" fill="#d97757"/>
+                <rect x="4" y="1" width="1" height="2" fill="#0d0820"/>
+                <rect x="9" y="1" width="1" height="2" fill="#0d0820"/>
+                <rect x="3" y="6" width="1" height="2" fill="#d97757"/>
+                <rect x="5" y="6" width="1" height="2" fill="#d97757"/>
+                <rect x="8" y="6" width="1" height="2" fill="#d97757"/>
+                <rect x="10" y="6" width="1" height="2" fill="#d97757"/>
+            </svg>
+            <p>Salut, c'est Clawd&nbsp;! J'ai codé la watchlist. Psst&nbsp;: tape «&nbsp;snake&nbsp;» n'importe où.</p>
+        </div>
+
+        {# Easter egg : taper « snake » sur n'importe quelle page #}
+        <dialog class="snake" data-snake-target="dialog" aria-labelledby="snake-title">
+            <div class="snake-head">
+                <p class="snake-title" id="snake-title">SNAKE<span>.exe</span></p>
+                <p>Score <b data-snake-target="score">0</b> · Record <b data-snake-target="best">0</b></p>
+            </div>
+            <canvas data-snake-target="canvas" width="400" height="400" tabindex="0" autofocus role="img" aria-label="Plateau du jeu Snake"></canvas>
+            <p class="snake-status" data-snake-target="status" aria-live="polite">Flèches ou ZQSD · Espace pour jouer</p>
+            <form method="dialog"><button class="btn action-ghost">Quitter (Échap)</button></form>
+        </dialog>
     </body>
 </html>

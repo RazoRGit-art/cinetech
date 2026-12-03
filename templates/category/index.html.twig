@@ -1,16 +1,19 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Category index{% endblock %}
+{% block title %}Catégories - CinéTech{% endblock %}
 
 {% block body %}
-    <h1>Category index</h1>
+    <div class="page-head">
+        <h1>Catégories</h1>
+        <p class="lede">Gérer les catégories de films.</p>
+    </div>
 
-    <table class="table">
+    <table>
         <thead>
             <tr>
                 <th>Id</th>
-                <th>Name</th>
-                <th>actions</th>
+                <th>Nom</th>
+                <th>Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -19,17 +22,17 @@
                 <td>{{ category.id }}</td>
                 <td>{{ category.name }}</td>
                 <td>
-                    <a href="{{ path('app_category_show', {'id': category.id}) }}">show</a>
-                    <a href="{{ path('app_category_edit', {'id': category.id}) }}">edit</a>
+                    <a href="{{ path('app_category_show', {'id': category.id}) }}">Voir</a>
+                    <a href="{{ path('app_category_edit', {'id': category.id}) }}">Modifier</a>
                 </td>
             </tr>
         {% else %}
             <tr>
-                <td colspan="3">no records found</td>
+                <td colspan="3">Aucune catégorie.</td>
             </tr>
         {% endfor %}
         </tbody>
     </table>
 
-    <a href="{{ path('app_category_new') }}">Create new</a>
+    <div class="actions"><a class="action" href="{{ path('app_category_new') }}">Créer une catégorie</a></div>
 {% endblock %}

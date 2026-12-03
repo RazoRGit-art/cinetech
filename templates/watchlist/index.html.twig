@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ma watchlist - CinéTech{% endblock %}
+
+{% block body %}
+    <div class="page-head">
+        <h1>Ma watchlist</h1>
+        <p class="lede">
+            {{ stats.watched }}/{{ stats.total }} vus · complétion&nbsp;: <strong class="tempo">{{ stats.completion }}&nbsp;%</strong>
+            · reste à regarder&nbsp;: <strong>{{ stats.remainingMinutes // 60 }}&nbsp;h&nbsp;{{ '%02d'|format(stats.remainingMinutes % 60) }}</strong>
+        </p>
+        <progress class="completion" value="{{ stats.completion }}" max="100" aria-label="Taux de complétion">{{ stats.completion }}&nbsp;%</progress>
+    </div>
+
+    <div class="programme">
+        {% for item in items %}
+            <article class="entry">
+                <h2>{{ item.movie.title|upper }}</h2>
+                <p class="meta">{{ item.status.label }} · Ma note&nbsp;: {{ item.personalRating ?? "n.c." }}/5 · {{ item.movie.duration }}&nbsp;min</p>
+                <div class="actions">
+                    <a class="action action-ghost" href="{{ path('app_watchlist_edit', {id: item.id}) }}">Modifier</a>
+                    <form method="post" action="{{ path('app_watchlist_delete', {id: item.id}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('watchlist_delete' ~ item.id) }}">
+                        <button type="submit" class="btn action-danger">Retirer</button>
+                    </form>
+                </div>
+            </article>
+        {% else %}
+            <p class="empty">Ta watchlist est vide. Ajoute un film depuis le <a href="{{ path('app_movie_index') }}">catalogue</a>.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

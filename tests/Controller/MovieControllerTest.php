@@ -98,6 +98,31 @@ final class MovieControllerTest extends WebTestCase
         self::assertResponseStatusCodeSame(404);
     }
 
+    public function testFilterByMinimumRating(): void
+    {
+        $client = static::createClient();
+        $repo = static::getContainer()->get(MovieRepository::class);
+        $expected = \count(array_filter($repo->findAll(), fn ($m) => ($m->getRating() ?? -1) >= 4));
+        self::assertGreaterThan(0, $expected);
+
+        $crawler = $client->request('GET', '/catalogue?note=4');
+        self::assertResponseIsSuccessful();
+        self::assertCount($expected, $crawler->filter('h2'));
+        self::assertSelectorTextContains('.filter-note a[aria-current]', '4+');
+
+        // Combinable avec la catégorie.
+        $category = static::getContainer()->get(CategoryRepository::class)->findOneBy([]);
+        $inCategory = \count(array_filter($category->getMovies()->toArray(), fn ($m) => ($m->getRating() ?? -1) >= 4));
+        $crawler = $client->request('GET', '/catalogue/categorie/'.$category->getId().'?note=4');
+        self::assertCount($inCategory, $crawler->filter('h2'));
+
+        // Valeur hors bornes ou invalide : refusée.
+        $client->request('GET', '/catalogue?note=9');
+        self::assertResponseStatusCodeSame(404);
+        $client->request('GET', '/catalogue?note=abc');
+        self::assertResponseStatusCodeSame(404);
+    }
+
     public function testAdminRoutesAreLocked(): void
     {
         $client = static::createClient();

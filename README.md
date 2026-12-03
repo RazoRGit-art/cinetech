@@ -22,6 +22,14 @@ cd cinetech
 composer install
 ```
 
+### Clé secrète de l'application
+
+Aucun secret n'est versionné. Générez votre propre `APP_SECRET` dans `.env.local` (fichier ignoré par Git) :
+
+```bash
+php -r "file_put_contents('.env.local', 'APP_SECRET='.bin2hex(random_bytes(16)).PHP_EOL, FILE_APPEND);"
+```
+
 ### Base de données
 
 Par défaut, `.env` pointe vers `mysql://root:@127.0.0.1:3306/cinetech` (utilisateur `root` sans mot de passe).

@@ -23,3 +23,17 @@
 /.playwright-mcp/
 /.impeccable/
 ###< outils locaux ###
+
+###> données confidentielles ###
+# Secrets locaux : chaque développeur génère les siens (voir README)
+/.env.dev
+/.env.prod
+/config/secrets/*/*.decrypt.private.php
+# Clés, certificats et identifiants
+*.pem
+*.key
+*.p12
+/auth.json
+# Réglages locaux des outils (IA, IDE)
+/.claude/settings.local.json
+###< données confidentielles ###

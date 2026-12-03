@@ -4,6 +4,7 @@ namespace App\DataFixtures;
 
 use App\Entity\Category;
 use App\Entity\Movie;
+use App\Entity\Review;
 use App\Entity\User;
 use App\Entity\WatchlistItem;
 use App\Enum\WatchStatus;
@@ -65,6 +66,11 @@ class AppFixtures extends Fixture
             ->setRoles(['ROLE_USER'])
             ->setPassword($this->hasher->hashPassword($user, 'user123'));
         $manager->persist($user);
+
+        // Avis de démo, liés à leur auteur
+        foreach ([[$user, 0, 5, 'Un classique, la fin m’a scotché.'], [$admin, 0, 4, 'Très bonne mise en scène, un peu long au milieu.'], [$user, 3, 2, 'Pas convaincu par le scénario.']] as [$author, $i, $rating, $content]) {
+            $manager->persist((new Review($author, $movies[$i]))->setRating($rating)->setContent($content));
+        }
 
         // Watchlist de démo : un film vu, un en cours, un à voir
         $manager->persist((new WatchlistItem($user, $movies[0]))->setStatus(WatchStatus::Watched)->setPersonalRating(4));

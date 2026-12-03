@@ -4,6 +4,8 @@ namespace App\Tests\Controller;
 
 use App\Repository\CategoryRepository;
 use App\Repository\MovieRepository;
+use App\Repository\UserRepository;
+use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 final class MovieControllerTest extends WebTestCase
@@ -32,6 +34,7 @@ final class MovieControllerTest extends WebTestCase
     public function testCreateValidatesThenPersistsAndFlashes(): void
     {
         $client = static::createClient();
+        $this->loginAs($client, 'admin@cinetech.fr');
         $category = static::getContainer()->get(CategoryRepository::class)->findOneBy([]);
 
         $client->request('GET', '/catalogue/nouveau');
@@ -59,6 +62,7 @@ final class MovieControllerTest extends WebTestCase
     public function testEditAndDeleteWithCsrf(): void
     {
         $client = static::createClient();
+        $this->loginAs($client, 'admin@cinetech.fr');
         $repo = static::getContainer()->get(MovieRepository::class);
         $movie = $repo->findOneBy(['title' => 'Film de test']);
         $id = $movie->getId();
@@ -92,5 +96,63 @@ final class MovieControllerTest extends WebTestCase
 
         $client->request('GET', '/catalogue/categorie/999999');
         self::assertResponseStatusCodeSame(404);
+    }
+
+    public function testAdminRoutesAreLocked(): void
+    {
+        $client = static::createClient();
+        $movie = static::getContainer()->get(MovieRepository::class)->findOneBy([]);
+
+        // Visiteur : renvoyé vers la connexion.
+        $client->request('GET', '/catalogue/nouveau');
+        self::assertResponseRedirects('/login');
+
+        // ROLE_USER : 403 sur toutes les routes d'administration.
+        $this->loginAs($client, 'user@cinetech.fr');
+        foreach (['/catalogue/nouveau', '/catalogue/'.$movie->getId().'/modifier', '/category', '/category/new'] as $url) {
+            $client->request('GET', $url);
+            self::assertResponseStatusCodeSame(403, $url);
+        }
+        $client->request('POST', '/catalogue/'.$movie->getId().'/supprimer');
+        self::assertResponseStatusCodeSame(403);
+
+        // Boutons d'administration masqués pour un simple utilisateur.
+        $client->request('GET', '/catalogue/'.$movie->getId());
+        self::assertSelectorNotExists('form[action$="/supprimer"]');
+        self::assertSelectorTextNotContains('nav', 'Gérer les catégories');
+    }
+
+    public function testReviewIsLinkedToLoggedUserAndEscaped(): void
+    {
+        $client = static::createClient();
+        $movie = static::getContainer()->get(MovieRepository::class)->findOneBy([]);
+        $url = '/catalogue/'.$movie->getId();
+
+        // Visiteur : pas de formulaire, et le POST direct renvoie vers la connexion.
+        $client->request('GET', $url);
+        self::assertSelectorNotExists('form[action$="/avis"]');
+        $client->request('POST', $url.'/avis');
+        self::assertResponseRedirects('/login');
+
+        $this->loginAs($client, 'user@cinetech.fr');
+        $client->request('GET', $url);
+        $client->submitForm('Publier mon avis', ['review[rating]' => '9', 'review[content]' => 'court']);
+        self::assertResponseStatusCodeSame(422);
+        self::assertSelectorTextContains('body', 'La note doit être comprise entre 0 et 5.');
+
+        // XSS : le script est affiché comme du texte, jamais interprété.
+        $payload = "<script>alert('XSS')</script> super film";
+        $client->submitForm('Publier mon avis', ['review[rating]' => '4', 'review[content]' => $payload]);
+        self::assertResponseRedirects($url, 303);
+        $crawler = $client->followRedirect();
+        self::assertSelectorTextContains('.review', $payload);
+        self::assertStringContainsString('&lt;script&gt;', $client->getResponse()->getContent());
+        self::assertCount(0, $crawler->filter('.review script'));
+        self::assertSelectorTextContains('.review .meta', 'user');
+    }
+
+    private function loginAs(KernelBrowser $client, string $email): void
+    {
+        $client->loginUser(static::getContainer()->get(UserRepository::class)->findOneBy(['email' => $email]));
     }
 }

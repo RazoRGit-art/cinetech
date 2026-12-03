@@ -43,6 +43,10 @@ final class WatchlistControllerTest extends WebTestCase
 
         $client->request('POST', '/watchlist/'.$item->getId().'/retirer');
         self::assertResponseStatusCodeSame(403);
+
+        // CSRF : une suppression ne passe jamais en GET.
+        $client->request('GET', '/watchlist/'.$item->getId().'/retirer');
+        self::assertResponseStatusCodeSame(405);
     }
 
     public function testAddEditThenRemoveMovie(): void

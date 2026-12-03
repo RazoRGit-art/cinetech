@@ -18,11 +18,11 @@ class MovieRepository extends ServiceEntityRepository
     }
 
     /**
-     * Films + catégorie hydratée en une seule requête (pas de N+1), optionnellement filtrés par catégorie.
+     * Films + catégorie hydratée en une seule requête (pas de N+1), optionnellement filtrés par catégorie et note minimale.
      *
      * @return Movie[]
      */
-    public function findAllWithCategory(?Category $category = null): array
+    public function findAllWithCategory(?Category $category = null, ?float $minRating = null): array
     {
         $qb = $this->createQueryBuilder('m')
             ->innerJoin('m.category', 'c')
@@ -31,6 +31,10 @@ class MovieRepository extends ServiceEntityRepository
 
         if (null !== $category) {
             $qb->andWhere('c = :category')->setParameter('category', $category);
+        }
+
+        if (null !== $minRating) {
+            $qb->andWhere('m.rating >= :minRating')->setParameter('minRating', $minRating);
         }
 
         return $qb->getQuery()->getResult();

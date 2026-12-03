@@ -45,7 +45,7 @@
   <h1>Dossier unifié — CinéTech</h1>
   <p class="sub">PHP framework Symfony &amp; Maintenance applicative · versions v1.0.1 et v1.1.0</p>
   <dl>
-    <dt>Auteur</dt><dd><span class="todo">[Prénom NOM]</span> (projet réalisé en solo)</dd>
+    <dt>Réalisation</dt><dd>Projet réalisé en solo</dd>
     <dt>Dépôt</dt><dd>github.com/RazoRGit-art/cinetech (branches <code>main</code> et <code>develop</code>)</dd>
     <dt>Fonctionnalité v1.1.0</dt><dd>Watchlist personnelle (validée par l'enseignant)</dd>
     <dt>Stack</dt><dd>PHP 8.5 · Symfony 8.1 · Doctrine ORM 3 · MySQL 8 · PHPUnit 13</dd>
@@ -177,6 +177,7 @@
     <tr><td>CSRF</td><td>Suppressions en POST avec <code>csrf_token()</code> ; formulaires avec jeton intégré</td><td>GET sur une route de suppression → 405 ; POST sans jeton ignoré (<code>testEditAndDeleteWithCsrf</code>)</td></tr>
     <tr><td>XSS</td><td>Échappement automatique Twig ; aucun <code>|raw</code> sur une donnée utilisateur</td><td><code>&lt;script&gt;</code> affiché comme texte, aucun élément <code>script</code> injecté (<code>testReviewIsLinkedToLoggedUserAndEscaped</code>)</td></tr>
     <tr><td>Paramètres d'URL</td><td><code>#[MapQueryParameter]</code> validé (note entre 0 et 5)</td><td><code>?note=9</code> et <code>?note=abc</code> → 404</td></tr>
+    <tr><td>Secrets</td><td>Aucun secret versionné : <code>.env.dev</code>, clés et fichiers locaux dans <code>.gitignore</code> ; <code>APP_SECRET</code> généré par chaque poste dans <code>.env.local</code>. La clé de dev, publiée avant le passage du dépôt en public, a été remplacée.</td><td><code>git ls-files</code> ne contient plus que des valeurs par défaut (<code>.env</code>, secret de test)</td></tr>
   </tbody>
 </table>
 

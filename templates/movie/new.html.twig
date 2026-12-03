@@ -3,11 +3,13 @@
 {% block title %}Ajouter un film - CinéTech{% endblock %}
 
 {% block body %}
-    <h1 class="text-3xl font-extrabold text-purple-950 mb-6">Ajouter un film</h1>
+    <div class="page-head"><h1>Ajouter un film</h1></div>
 
     {# novalidate : désactive la validation HTML5 pour exercer le Validator serveur #}
-    {{ form_start(form, {attr: {novalidate: 'novalidate', class: 'space-y-4 max-w-xl'}}) }}
+    {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
         {{ form_widget(form) }}
-        <button type="submit" class="bg-purple-600 text-white px-4 py-2 rounded">Enregistrer</button>
+        <button type="submit" class="btn">Enregistrer</button>
     {{ form_end(form) }}
+
+    <a class="back" href="{{ path('app_movie_index') }}">&lt; retour au catalogue</a>
 {% endblock %}

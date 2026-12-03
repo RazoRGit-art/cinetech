@@ -3,10 +3,12 @@
 {% block title %}Modifier {{ movie.title }} - CinéTech{% endblock %}
 
 {% block body %}
-    <h1 class="text-3xl font-extrabold text-purple-950 mb-6">Modifier « {{ movie.title }} »</h1>
+    <div class="page-head"><h1>Modifier « {{ movie.title }} »</h1></div>
 
-    {{ form_start(form, {attr: {novalidate: 'novalidate', class: 'space-y-4 max-w-xl'}}) }}
+    {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
         {{ form_widget(form) }}
-        <button type="submit" class="bg-purple-600 text-white px-4 py-2 rounded">Enregistrer</button>
+        <button type="submit" class="btn">Enregistrer</button>
     {{ form_end(form) }}
+
+    <a class="back" href="{{ path('app_movie_show', {id: movie.id}) }}">&lt; retour à la fiche</a>
 {% endblock %}

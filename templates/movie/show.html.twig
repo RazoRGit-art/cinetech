@@ -3,25 +3,29 @@
 {% block title %}{{ movie.title }}{% endblock %}
 
 {% block body %}
-    <a href="{{ path('app_movie_index') }}" class="text-purple-700 font-semibold">← Retour</a>
+    <div class="page-head">
+        <h1>{{ movie.title|upper }}</h1>
+        <p class="tempo">{{ movie.category.name ?? "Sans catégorie" }}{% if (movie.rating ?? 0) >= 4.5 %} · coup de cœur{% endif %}</p>
+    </div>
 
-    <div class="bg-white p-6 rounded-xl border border-purple-100 mt-4">
-        <span class="text-xs font-bold px-2 py-1 rounded bg-purple-100 text-purple-800">{{ movie.category.name ?? "Sans catégorie" }}</span>
-        
-        {% if (movie.rating ?? 0) >= 4.5 %}
-            <span class="text-xs font-bold px-2 py-1 rounded bg-amber-100 text-amber-800">Coup de cœur</span>
-        {% endif %}
+    <div class="sheet">
+        <p class="meta">Sortie : {{ movie.releaseDate|date('d/m/Y') }} · Note : {{ movie.rating ?? "n.c." }}/5 · {{ movie.duration }}&nbsp;min</p>
+        <p>{{ movie.synopsis ?? "Pas de synopsis." }}</p>
 
-        <h1 class="text-2xl font-bold mt-3">{{ movie.title|upper }}</h1>
-        <p class="text-sm text-gray-500">Sortie : {{ movie.releaseDate|date('d/m/Y') }} — Note : {{ movie.rating ?? "n.c." }}/5 • {{ movie.duration }} min</p>
-        <p class="mt-4 text-gray-700">{{ movie.synopsis ?? "Pas de synopsis." }}</p>
-
-        <div class="mt-6 flex gap-3">
-            <a href="{{ path('app_movie_edit', {id: movie.id}) }}" class="bg-purple-600 text-white px-4 py-2 rounded">Modifier ce film</a>
+        <div class="actions">
+            {% if app.user %}
+                <form method="post" action="{{ path('app_watchlist_add', {id: movie.id}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('watchlist_add' ~ movie.id) }}">
+                    <button type="submit" class="btn">Ajouter à ma watchlist</button>
+                </form>
+            {% endif %}
+            <a class="action" href="{{ path('app_movie_edit', {id: movie.id}) }}">Modifier ce film</a>
             <form method="post" action="{{ path('app_movie_delete', {id: movie.id}) }}" onsubmit="return confirm('Supprimer définitivement ce film ?');">
                 <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ movie.id) }}">
-                <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded">Supprimer</button>
+                <button type="submit" class="btn action-danger">Supprimer</button>
             </form>
         </div>
     </div>
+
+    <a class="back" href="{{ path('app_movie_index') }}">&lt; retour au catalogue</a>
 {% endblock %}

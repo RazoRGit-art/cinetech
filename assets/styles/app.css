@@ -225,3 +225,12 @@ footer .wrap { border-top: 1px dashed var(--line); padding-top: 1.5rem; }
 .snake-status { margin-block: .75rem 1rem; font-size: .85rem; color: var(--amber); }
 .snake-status::before { content: '> '; color: var(--magenta); }
 .snake canvas:focus { outline: 1px solid var(--cyan); outline-offset: 0; }
+
+/* Avis sur la fiche film */
+.reviews { margin-top: 3rem; max-width: 72ch; }
+.review { padding-block: 1.25rem; border-top: 1px dashed var(--line); }
+.review .meta { font-size: .9rem; color: var(--ink-soft); }
+.review .meta b { color: var(--amber); font-weight: 500; }
+.review p + p { margin-top: .5rem; }
+.review-form { margin-top: 2rem; }
+.filter-note { margin-top: .75rem; }

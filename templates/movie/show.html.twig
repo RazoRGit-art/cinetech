@@ -19,13 +19,39 @@
                     <button type="submit" class="btn">Ajouter à ma watchlist</button>
                 </form>
             {% endif %}
-            <a class="action" href="{{ path('app_movie_edit', {id: movie.id}) }}">Modifier ce film</a>
-            <form method="post" action="{{ path('app_movie_delete', {id: movie.id}) }}" onsubmit="return confirm('Supprimer définitivement ce film ?');">
-                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ movie.id) }}">
-                <button type="submit" class="btn action-danger">Supprimer</button>
-            </form>
+            {% if is_granted('ROLE_ADMIN') %}
+                <a class="action" href="{{ path('app_movie_edit', {id: movie.id}) }}">Modifier ce film</a>
+                <form method="post" action="{{ path('app_movie_delete', {id: movie.id}) }}" onsubmit="return confirm('Supprimer définitivement ce film ?');">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ movie.id) }}">
+                    <button type="submit" class="btn action-danger">Supprimer</button>
+                </form>
+            {% endif %}
         </div>
     </div>
+
+    <section class="reviews" aria-labelledby="reviews-title">
+        <h2 id="reviews-title">Avis ({{ reviews|length }})</h2>
+
+        {% for review in reviews %}
+            <article class="review">
+                <p class="meta"><b>{{ review.author.userIdentifier|split('@')|first }}</b> · {{ review.rating }}/5 · {{ review.createdAt|date('d/m/Y') }}</p>
+                <p>{{ review.content }}</p>
+            </article>
+        {% else %}
+            <p class="empty">Aucun avis pour l'instant.</p>
+        {% endfor %}
+
+        {% if reviewForm %}
+            <div class="sheet review-form">
+                {{ form_start(reviewForm, {attr: {novalidate: 'novalidate'}}) }}
+                    {{ form_widget(reviewForm) }}
+                    <button class="btn">Publier mon avis</button>
+                {{ form_end(reviewForm) }}
+            </div>
+        {% else %}
+            <p class="empty"><a href="{{ path('app_login') }}">Connecte-toi</a> pour laisser un avis.</p>
+        {% endif %}
+    </section>
 
     <a class="back" href="{{ path('app_movie_index') }}">&lt; retour au catalogue</a>
 {% endblock %}

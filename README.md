@@ -82,7 +82,7 @@ Puis :
 php bin/phpunit
 ```
 
-Attendu : `OK (31 tests, …)`. Si un test fonctionnel s'arrête en cours de route, rechargez les fixtures de test (commande ci-dessus).
+Attendu : `OK (33 tests, …)`. Si un test fonctionnel s'arrête en cours de route, rechargez les fixtures de test (commande ci-dessus).
 
 Audit des dépendances :
 

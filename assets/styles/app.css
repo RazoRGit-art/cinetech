@@ -233,3 +233,4 @@ footer .wrap { border-top: 1px dashed var(--line); padding-top: 1.5rem; }
 .review .meta b { color: var(--amber); font-weight: 500; }
 .review p + p { margin-top: .5rem; }
 .review-form { margin-top: 2rem; }
+.filter-note { margin-top: .75rem; }

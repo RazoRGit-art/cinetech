@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Dossier unifié — CinéTech</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 18mm; }
+  :root { --ink: #1c1733; --soft: #5b5577; --line: #d9d5ea; --accent: #6d3fe0; --amber: #c27a00; --bg: #f6f4fc; }
+  * { box-sizing: border-box; }
+  body { font: 10.5pt/1.5 "Segoe UI", system-ui, sans-serif; color: var(--ink); margin: 0; }
+  h1 { font-size: 22pt; margin: 0 0 4mm; letter-spacing: -.01em; }
+  h2 { font-size: 15pt; margin: 9mm 0 3mm; padding-bottom: 1.5mm; border-bottom: 2px solid var(--accent); break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 5mm 0 2mm; color: var(--accent); break-after: avoid; }
+  p { margin: 0 0 2.5mm; }
+  .cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; }
+  .cover .kicker { color: var(--accent); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: 9.5pt; }
+  .cover .sub { font-size: 13pt; color: var(--soft); margin-bottom: 10mm; }
+  .cover dl { display: grid; grid-template-columns: 40mm 1fr; gap: 2mm 4mm; margin: 0; }
+  .cover dt { color: var(--soft); }
+  .cover dd { margin: 0; font-weight: 600; }
+  .todo { background: #fff3cd; color: #7a5300; padding: 0 1.5mm; border-radius: 2px; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9pt; break-inside: auto; }
+  th, td { text-align: left; vertical-align: top; padding: 1.4mm 2mm; border-bottom: 1px solid var(--line); }
+  th { background: var(--bg); font-weight: 600; }
+  tr { break-inside: avoid; }
+  code { font: 8.8pt Consolas, monospace; background: var(--bg); padding: 0 1mm; border-radius: 2px; }
+  pre { font: 8pt/1.45 Consolas, monospace; background: #15122a; color: #e8e5ff; padding: 3mm 4mm; border-radius: 3px; white-space: pre-wrap; margin: 2mm 0 4mm; break-inside: avoid; }
+  pre .ok { color: #7dffa8; } pre .ko { color: #ff8fa8; } pre .dim { color: #9a94c4; }
+  .tag { display: inline-block; font-size: 8pt; padding: 0 1.5mm; border-radius: 2px; background: var(--bg); border: 1px solid var(--line); white-space: nowrap; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; align-items: start; }
+  figure { margin: 2mm 0 4mm; break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid var(--line); border-radius: 3px; }
+  figcaption { font-size: 8.5pt; color: var(--soft); margin-top: 1mm; }
+  .placeholder { border: 2px dashed var(--amber); color: #7a4d00; padding: 12mm; text-align: center; border-radius: 3px; }
+  .note { background: var(--bg); border-left: 3px solid var(--accent); padding: 2mm 3mm; margin: 2mm 0 4mm; font-size: 9.5pt; }
+  .letter { border: 1px solid var(--line); padding: 4mm 5mm; border-radius: 3px; }
+  .pb { break-before: page; }
+  svg text { font-family: "Segoe UI", sans-serif; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <p class="kicker">EPSI Toulouse · B2 Fondamentaux IT</p>
+  <h1>Dossier unifié — CinéTech</h1>
+  <p class="sub">PHP framework Symfony &amp; Maintenance applicative · versions v1.0.1 et v1.1.0</p>
+  <dl>
+    <dt>Auteur</dt><dd><span class="todo">[Prénom NOM]</span> (projet réalisé en solo)</dd>
+    <dt>Dépôt</dt><dd>github.com/RazoRGit-art/cinetech (branches <code>main</code> et <code>develop</code>)</dd>
+    <dt>Fonctionnalité v1.1.0</dt><dd>Watchlist personnelle (validée par l'enseignant)</dd>
+    <dt>Stack</dt><dd>PHP 8.5 · Symfony 8.1 · Doctrine ORM 3 · MySQL 8 · PHPUnit 13</dd>
+    <dt>État</dt><dd>33 tests au vert · <code>composer audit</code> sans vulnérabilité · release <code>v1.1.0</code></dd>
+  </dl>
+</section>
+
+<!-- ============================================================ 1 -->
+<h2 class="pb">1. Cadrage TMA</h2>
+
+<h3>Les 12 tickets qualifiés</h3>
+<p>Chaque retour client est une Issue GitHub qualifiée par trois labels (<code>type:*</code> selon ISO/IEC 14764, <code>sev:*</code>, <code>prio:*</code>) et rattachée à un milestone SemVer. Les numéros GitHub sont décalés de 1, la PR n°1 ayant été ouverte avant les issues.</p>
+<table>
+  <thead><tr><th>Ticket</th><th>Issue</th><th>Intitulé</th><th>Type ISO</th><th>Sévérité</th><th>Priorité</th><th>Lot</th><th>Statut</th></tr></thead>
+  <tbody>
+    <tr><td>#01</td><td>#2</td><td>Erreur 500 sur un film sans réalisateur</td><td>Corrective</td><td>Bloquante</td><td>P0</td><td>v1.0.1</td><td>Fermé : non reproductible (pas de champ réalisateur)</td></tr>
+    <tr><td>#02</td><td>#3</td><td>Lenteur du catalogue (N+1)</td><td>Corrective</td><td>Majeure</td><td>P1</td><td>v1.0.1</td><td>Corrigé, verrouillé par test</td></tr>
+    <tr><td>#03</td><td>#4</td><td>Moyenne des notes fausse</td><td>Corrective</td><td>Mineure</td><td>P1</td><td>v1.0.1</td><td>Corrigé (module Legacy)</td></tr>
+    <tr><td>#04</td><td>#5</td><td>Faille XSS dans les avis</td><td>Corrective</td><td>Bloquante</td><td>P0</td><td>v1.0.1</td><td>Corrigé, testé</td></tr>
+    <tr><td>#05</td><td>#6</td><td>Suppression par lien GET sans CSRF</td><td>Corrective</td><td>Majeure</td><td>P1</td><td>v1.0.1</td><td>Corrigé, 405 testé</td></tr>
+    <tr><td>#06</td><td>#7</td><td>Modification de la ressource d'un tiers (IDOR)</td><td>Corrective</td><td>Bloquante</td><td>P0</td><td>v1.0.1</td><td>Corrigé (voter), 403 testé</td></tr>
+    <tr><td>#07</td><td>#8</td><td>Fin du support de PHP 8.2</td><td>Adaptative</td><td>Majeure</td><td>P1</td><td>v1.1.0</td><td>Fait (PHP 8.4+ requis, testé en 8.5)</td></tr>
+    <tr><td>#08</td><td>#9</td><td>Dépendances vulnérables (CVE)</td><td>Corrective</td><td>Majeure</td><td>P1</td><td>v1.0.1</td><td>Corrigé, audit propre</td></tr>
+    <tr><td>#09</td><td>#10</td><td>Filtres par genre et note minimale</td><td>Évolutive</td><td>Mineure</td><td>P2</td><td>v1.1.0</td><td>Fait</td></tr>
+    <tr><td>#10</td><td>#11</td><td>Bouton « À voir plus tard »</td><td>Évolutive</td><td>Mineure</td><td>P2</td><td>v1.1.0</td><td>Fait : Watchlist</td></tr>
+    <tr><td>#11</td><td>#12</td><td>Refonte billetterie VIP (Stripe, QR code)</td><td>Évolutive</td><td>Majeure</td><td>P3</td><td>v2.0.0</td><td>Ouvert (lot suivant)</td></tr>
+    <tr><td>#12</td><td>#13</td><td>Contrôleur de 1 400 lignes + coquille</td><td>Préventive</td><td>Cosmétique</td><td>P2</td><td>v1.1.0</td><td>Ouvert</td></tr>
+  </tbody>
+</table>
+<p>Une 13<sup>e</sup> issue (#14, corrective, bloquante, P0, v1.0.1) trace l'intégration du module Legacy fourni par l'enseignant.</p>
+
+<h3>Kanban GitHub Projects</h3>
+<p>Projet public <code>github.com/users/RazoRGit-art/projects/2</code> : 5 colonnes du workflow TMA et un champ <em>Priorité</em> (P0 à P3). Les tickets fermés sont passés en <em>Done</em> au merge de la PR de livraison #20 ; #12 (lot v2.0.0) et #13 restent en <em>Ready</em>.</p>
+<figure><img src="img/kanban.png" alt="Kanban GitHub Projects : Backlog 0, Ready 2, In Progress 0, Review / QA 0, Done 11"><figcaption>Kanban à jour au 03/12/2026 (vue Board).</figcaption></figure>
+
+<!-- ============================================================ 2 -->
+<h2 class="pb">2. Conception v1.1.0 &amp; Gitflow</h2>
+
+<h3>Piste choisie : la Watchlist personnelle</h3>
+<p>Chaque utilisateur connecté ajoute des films à sa liste, avec un statut (à voir, en cours, vu) et une note personnelle. La page affiche le <strong>taux de complétion</strong> et le <strong>temps total restant à regarder</strong> (somme des durées des films non vus). Seul le propriétaire accède à ses entrées.</p>
+
+<h3>Schéma de la base de données</h3>
+<figure>
+<svg viewBox="0 0 760 300" width="100%" role="img" aria-label="Schéma relationnel CinéTech">
+  <defs>
+    <marker id="many" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L11 6 L0 12 M11 0 L11 12" fill="none" stroke="#6d3fe0" stroke-width="1.4"/></marker>
+  </defs>
+  <style>.box{fill:#f6f4fc;stroke:#6d3fe0;stroke-width:1.4}.new{fill:#fff6e0;stroke:#c27a00}.t{font-size:14px;font-weight:700;fill:#1c1733}.f{font-size:11.5px;fill:#4a4466}.r{stroke:#6d3fe0;stroke-width:1.4;fill:none}.c{font-size:11px;fill:#5a2fd0}</style>
+  <!-- Category -->
+  <rect class="box" x="10" y="20" width="150" height="70" rx="4"/><text class="t" x="20" y="40">category</text><text class="f" x="20" y="58">id PK</text><text class="f" x="20" y="73">name</text>
+  <!-- Movie -->
+  <rect class="box" x="10" y="150" width="170" height="130" rx="4"/><text class="t" x="20" y="170">movie</text>
+  <text class="f" x="20" y="188">id PK · title · slug</text><text class="f" x="20" y="203">synopsis · duration (min)</text><text class="f" x="20" y="218">release_date · rating · poster</text><text class="f" x="20" y="233">category_id FK</text>
+  <!-- User -->
+  <rect class="box" x="590" y="20" width="160" height="85" rx="4"/><text class="t" x="600" y="40">user</text><text class="f" x="600" y="58">id PK · email (unique)</text><text class="f" x="600" y="73">roles (JSON)</text><text class="f" x="600" y="88">password (haché)</text>
+  <!-- WatchlistItem -->
+  <rect class="box new" x="290" y="20" width="200" height="110" rx="4"/><text class="t" x="312" y="40">watchlist_item  · v1.1.0</text>
+  <text class="f" x="312" y="58">id PK</text><text class="f" x="312" y="73">status (a_voir | en_cours | vu)</text><text class="f" x="312" y="88">personal_rating (0-5, nullable)</text><text class="f" x="312" y="103">owner_id FK · movie_id FK</text><text class="f" x="312" y="118">UNIQUE (owner_id, movie_id)</text>
+  <!-- Review -->
+  <rect class="box" x="290" y="180" width="200" height="100" rx="4"/><text class="t" x="312" y="200">review  · S4 TP2</text>
+  <text class="f" x="312" y="218">id PK · content (10-2000 car.)</text><text class="f" x="312" y="233">rating (0-5) · created_at</text><text class="f" x="312" y="248">author_id FK · movie_id FK</text>
+  <!-- relations -->
+  <path class="r" d="M85 90 V150" marker-start="url(#many)"/><text class="c" x="92" y="125">1 → N</text>
+  <path class="r" d="M290 75 H220 V180 H180" marker-start="url(#many)"/><text class="c" x="224" y="140">N → 1</text>
+  <path class="r" d="M290 230 H180" marker-start="url(#many)"/><text class="c" x="215" y="225">N → 1</text>
+  <path class="r" d="M490 60 H590" marker-start="url(#many)"/><text class="c" x="520" y="55">N → 1 owner</text>
+  <path class="r" d="M490 230 H540 V90 H590" marker-start="url(#many)"/><text class="c" x="545" y="170">N → 1 author</text>
+</svg>
+<figcaption>Les clés étrangères de <code>watchlist_item</code> et <code>review</code> sont en <code>ON DELETE CASCADE</code> : supprimer un film ou un compte supprime ses entrées. Migrations : <code>Version20261203120000</code> (watchlist), <code>Version20261203103326</code> (review).</figcaption>
+</figure>
+
+<h3>Choix techniques</h3>
+<table>
+  <thead><tr><th>Besoin</th><th>Choix</th><th>Justification</th></tr></thead>
+  <tbody>
+    <tr><td>Formulaire</td><td><code>WatchlistItemType</code> : <code>EnumType</code> sur l'enum PHP <code>WatchStatus</code>, <code>IntegerType</code> pour la note</td><td>Les statuts possibles sont contraints par le type PHP ; aucun <code>$_POST</code> manipulé à la main</td></tr>
+    <tr><td>Validation</td><td><code>#[Assert\NotNull]</code> sur le statut, <code>#[Assert\Range(0, 5)]</code> sur la note</td><td>Règles portées par l'entité, appliquées quelle que soit l'origine des données (422 si invalide)</td></tr>
+    <tr><td>Affichage</td><td>QueryBuilder <code>findByOwnerWithMovie()</code> : <code>innerJoin</code> + <code>addSelect</code> sur le film, filtre sur le propriétaire</td><td>Une seule requête, pas de N+1 ; la liste ne contient que les entrées de l'utilisateur</td></tr>
+    <tr><td>Logique métier</td><td>Service <code>WatchlistStats::compute()</code></td><td>Contrôleur fin ; calcul testable unitairement (complétion arrondie, liste vide = 0 sans division par zéro)</td></tr>
+    <tr><td>Droits</td><td><code>#[IsGranted('ROLE_USER')]</code> sur le contrôleur, <code>#[IsGranted('WATCHLIST_MANAGE', 'item')]</code> + <code>WatchlistItemVoter</code></td><td>Anti-IDOR : changer l'ID dans l'URL renvoie 403</td></tr>
+    <tr><td>Intégrité</td><td>Contrainte <code>UNIQUE (owner_id, movie_id)</code> + vérification avant ajout</td><td>Pas de doublon dans une liste</td></tr>
+    <tr><td>Suppression</td><td>POST + jeton CSRF propre à chaque entrée</td><td>GET → 405 ; pas de suppression forgée</td></tr>
+  </tbody>
+</table>
+
+<h3>Branches et Pull Requests</h3>
+<p><code>main</code> porte la version livrée (tag <code>v1.1.0</code>), <code>develop</code> l'intégration. Chaque ticket a sa branche, intégrée par PR avec <code>Closes #XX</code>. Projet en solo : chaque PR est relue par l'auteur avant merge (pas de coéquipier pour la valider).</p>
+<table>
+  <thead><tr><th>PR</th><th>Branche → cible</th><th>Objet</th></tr></thead>
+  <tbody>
+    <tr><td>#1</td><td><code>feature/s4-admin-reviews</code> → develop</td><td>Verrouillage <code>ROLE_ADMIN</code>, avis liés au compte</td></tr>
+    <tr><td>#15</td><td><code>fix/issue-14-legacy-report</code> → develop</td><td>Module Legacy (Closes #14, #4)</td></tr>
+    <tr><td>#16</td><td><code>fix/issue-9-dependances-vulnerables</code> → develop</td><td>Dépendances (Closes #9)</td></tr>
+    <tr><td>#17</td><td><code>feature/issue-10-filtre-note-minimale</code> → develop</td><td>Filtre par note (Closes #10)</td></tr>
+    <tr><td>#18</td><td><code>docs/readme-maintenance</code> → develop</td><td>README, <code>maintenance.md</code></td></tr>
+    <tr><td>#19</td><td><code>fix/issue-3-catalogue-n-plus-1</code> → develop</td><td>Test anti-N+1 (Closes #3)</td></tr>
+    <tr><td>#20</td><td><code>develop</code> → main</td><td>Release v1.1.0 (ferme 10 issues)</td></tr>
+  </tbody>
+</table>
+<pre><span class="dim">$ git log --oneline --graph</span>
+*   aa1c65d Merge pull request #20 from RazoRGit-art/develop
+|\
+| *   83ee1fa Merge pull request #19 from RazoRGit-art/fix/issue-3-catalogue-n-plus-1
+| | * 45e50fc test(perf): verrouille l'absence de N+1 sur le catalogue et les avis
+| *   3c42415 Merge pull request #18 from RazoRGit-art/docs/readme-maintenance
+| *   d25b2ea Merge pull request #17 from RazoRGit-art/feature/issue-10-filtre-note-minimale
+| | * 8e7c6c6 test(catalog): filtre par note minimale et rejet des valeurs hors bornes
+| | * 6dae3de feat(catalog): filtre par note minimale combinable avec la catégorie
+| *   3445c01 Merge pull request #16 from RazoRGit-art/fix/issue-9-dependances-vulnerables
+| *   759ece5 Merge pull request #15 from RazoRGit-art/fix/issue-14-legacy-report
+| | * 475bcbb test(legacy): non-régression des règles métier et de /legacy/rapport
+| | * 7286507 fix(legacy): badge sans tag, moyenne sans les notes null, tarif senior dès 65 ans et cumul abonné
+| | * c744b38 chore(legacy): import du module Legacy fourni (tel quel)
+| * 84ce4bf Merge pull request #1 from RazoRGit-art/feature/s4-admin-reviews
+* 56423f9 chore: ignorer les dossiers d'outils locaux
+* 6194ba4 feat(v1.1.0): authentification, watchlist personnelle et refonte DA</pre>
+<div class="note">Limite assumée : le premier commit de la watchlist (<code>6194ba4</code>) a été fait directement sur la branche principale, avant la mise en place de <code>develop</code>. Tout le travail suivant passe par branche et PR.</div>
+
+<!-- ============================================================ 3 -->
+<h2 class="pb">3. Sécurité &amp; Tests</h2>
+
+<h3>Protections mises en place</h3>
+<table>
+  <thead><tr><th>Menace</th><th>Protection</th><th>Preuve (test PHPUnit)</th></tr></thead>
+  <tbody>
+    <tr><td>Données invalides</td><td><code>#[Assert\…]</code> sur <code>Movie</code>, <code>Review</code>, <code>WatchlistItem</code> ; formulaires Symfony</td><td>Note à 9 ou 12 → HTTP 422 avec message (<code>testCreateValidates…</code>, <code>testReviewIs…</code>, <code>testAddEditThenRemoveMovie</code>)</td></tr>
+    <tr><td>Accès admin</td><td><code>#[IsGranted('ROLE_ADMIN')]</code> sur la gestion des films et catégories</td><td>ROLE_USER → 403 sur 5 routes ; visiteur → /login (<code>testAdminRoutesAreLocked</code>)</td></tr>
+    <tr><td>IDOR</td><td><code>WatchlistItemVoter</code> (propriétaire uniquement) ; auteur d'un avis = compte connecté, jamais un champ du formulaire</td><td>Autre utilisateur → 403 en modification et suppression (<code>testOtherUserCannotEditOrDeleteItem</code>)</td></tr>
+    <tr><td>CSRF</td><td>Suppressions en POST avec <code>csrf_token()</code> ; formulaires avec jeton intégré</td><td>GET sur une route de suppression → 405 ; POST sans jeton ignoré (<code>testEditAndDeleteWithCsrf</code>)</td></tr>
+    <tr><td>XSS</td><td>Échappement automatique Twig ; aucun <code>|raw</code> sur une donnée utilisateur</td><td><code>&lt;script&gt;</code> affiché comme texte, aucun élément <code>script</code> injecté (<code>testReviewIsLinkedToLoggedUserAndEscaped</code>)</td></tr>
+    <tr><td>Paramètres d'URL</td><td><code>#[MapQueryParameter]</code> validé (note entre 0 et 5)</td><td><code>?note=9</code> et <code>?note=abc</code> → 404</td></tr>
+  </tbody>
+</table>
+
+<div class="grid2">
+  <figure><img src="img/reviews.png" alt="Avis contenant une balise script affichée comme du texte"><figcaption>Vérification XSS manuelle : l'avis <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code> s'affiche brut, sans pop-up.</figcaption></figure>
+  <figure><img src="img/watchlist.png" alt="Page Ma watchlist"><figcaption>Watchlist : 1/3 vus, complétion 33 %, 3 h 37 restantes.</figcaption></figure>
+</div>
+
+<h3>composer audit</h3>
+<pre><span class="dim"># Avant (03/12/2026, extrait)</span>
+<span class="ko">Found 28 security vulnerability advisories affecting 11 packages:</span>
+| Package           | twig/twig                                                                        |
+| CVE               | CVE-2026-133772                                                                  |
+| Title             | CVE-2026-133772: Sandbox Tag Allow-List Bypass via the Branch of a `guard` Tag   |
+| Affected versions | >=3.15.0,&lt;3.31.0                                                                 |
+<span class="dim">(+ symfony/framework-bundle, http-kernel, security-core, security-http, routing, serializer,
+   http-client, mailer, expression-language, doctrine-bridge)</span>
+
+<span class="dim"># Après composer update (Symfony 8.1.11 → 8.1.13, Twig 3.30.0 → 3.31.1), PR #16</span>
+<span class="dim">$ composer audit</span>
+<span class="ok">No security vulnerability advisories found.</span></pre>
+
+<h3>php bin/phpunit</h3>
+<pre><span class="dim">$ php bin/phpunit --testdox</span>
+PHPUnit 13.4.8 by Sebastian Bergmann and contributors.
+Runtime:       PHP 8.5.12
+
+.................................                                 33 / 33 (100%)
+
+Catalogue Query Count      ✔ Catalogue uses constant number of queries
+                           ✔ Movie page loads reviews with authors in one query
+Legacy Box Office Service  ✔ Badge uses tag in uppercase · ✔ Badge without tag falls back to standard
+                           ✔ Average ignores missing ratings (×5) · ✔ Ticket price (×8)
+Legacy Report Controller   ✔ Report renders with correct figures
+Movie Controller           ✔ Index · ✔ Show and not found · ✔ Create validates then persists
+                           ✔ Edit and delete with csrf · ✔ Filter by category · ✔ Filter by minimum rating
+                           ✔ Admin routes are locked · ✔ Review is linked to logged user and escaped
+Watchlist Controller       ✔ Anonymous is redirected to login · ✔ Owner sees list with stats
+                           ✔ Other user cannot edit or delete item · ✔ Add edit then remove movie
+Watchlist Stats            ✔ Completion and remaining time ignore watched movies
+                           ✔ Empty list is zero not division by zero
+
+<span class="ok">OK (33 tests, 128 assertions)</span></pre>
+
+<h3>Résistance au sabotage</h3>
+<p>Chaque règle de <code>LegacyBoxOfficeService</code> a été cassée volontairement, une à la fois, puis la suite relancée :</p>
+<table>
+  <thead><tr><th>Sabotage</th><th>Résultat</th></tr></thead>
+  <tbody>
+    <tr><td><code>$age &gt;= 65</code> devient <code>$age &gt; 65</code></td><td>Détecté</td></tr>
+    <tr><td><code>$age &lt; 18</code> devient <code>$age &lt;= 18</code></td><td>Détecté</td></tr>
+    <tr><td>Remise âge 0.75 → 0.80 ; remise abonné 0.80 → 0.85</td><td>Détecté (×2)</td></tr>
+    <tr><td>Cumul supprimé (retour au <code>elseif</code>)</td><td>Détecté</td></tr>
+    <tr><td>Notes <code>null</code> comptées comme 0</td><td>Détecté</td></tr>
+    <tr><td>Badge <code>[STANDARD]</code> renommé</td><td>Détecté</td></tr>
+    <tr><td>Moyenne non arrondie</td><td>Détecté</td></tr>
+  </tbody>
+</table>
+<p><strong>8 sabotages sur 8 détectés.</strong> De même, retirer la jointure des auteurs dans <code>ReviewRepository</code> fait échouer le test anti-N+1.</p>
+
+<!-- ============================================================ 4 -->
+<h2 class="pb">4. Plan de maintenance &amp; bilan client</h2>
+
+<h3>Workflow de traitement d'un ticket</h3>
+<p>Le ticket qualifié passe de <em>Ready</em> à <em>In Progress</em>. Le bug est d'abord reproduit en local, puis diagnostiqué avec <code>var/log/dev.log</code> et le Web Profiler (onglets Exception et Doctrine). Le correctif est développé sur une branche dédiée (<code>hotfix/issue-XX</code> depuis <code>main</code> en urgence, sinon <code>fix/</code> ou <code>feature/issue-XX</code> depuis <code>develop</code>), accompagné d'un test de non-régression. La PR porte <code>Closes #XX</code> : ticket en <em>Review / QA</em>, puis <em>Done</em> au merge. Détails dans <code>maintenance.md</code>.</p>
+
+<h3>Journal RCA : module Legacy (issue #14)</h3>
+<table>
+  <tbody>
+    <tr><th>Reproduction</th><td>Intégrer les 3 fichiers fournis, ouvrir <code>/legacy/rapport</code></td></tr>
+    <tr><th>Attendu</th><td>HTTP 200, chiffres conformes au cahier des charges de Claire Moreau</td></tr>
+    <tr><th>Obtenu</th><td>HTTP 500 — <code>TypeError: strtoupper(): Argument #1 ($string) must be of type string, null given</code> à <code>LegacyBoxOfficeService.php:11</code> (lu dans <code>var/log/dev.log</code>)</td></tr>
+    <tr><th>Cause racine</th><td><code>formatBadge()</code> ne gère pas un tag <code>null</code> ; <code>calculateAverageRating()</code> divise par <code>count([])</code> = 0</td></tr>
+    <tr><th>Bugs silencieux</th><td>Notes <code>null</code> comptées comme 0 (<code>[5, null, 4]</code> donnait 3 au lieu de 4.5) ; 65 ans exclu du tarif senior ; remise abonné non cumulable</td></tr>
+    <tr><th>Correctif</th><td>Badge <code>[STANDARD]</code> ; moyenne sur les seules notes renseignées (0 si aucune) ; <code>&gt;= 65</code> ; remises appliquées l'une après l'autre</td></tr>
+    <tr><th>Verrou</th><td>15 cas unitaires + 1 test fonctionnel de la page ; PR #15</td></tr>
+  </tbody>
+</table>
+
+<h3>Message au référent métier</h3>
+<div class="letter">
+  <p>Bonjour Claire,</p>
+  <p>La nouvelle version de CinéTech est en ligne. Elle corrige les problèmes signalés : la page du rapport de billetterie ne plante plus, les moyennes ignorent les avis sans note, et le tarif réduit s'applique bien dès 65 ans, en plus de la réduction abonné. Le catalogue s'affiche rapidement, les avis ne peuvent plus contenir de code malveillant, et seuls les administrateurs peuvent modifier les films.</p>
+  <p>Nouveauté : chaque spectateur peut se constituer une liste « À voir plus tard », suivre ce qu'il a vu et savoir combien de temps de film il lui reste. Le catalogue se filtre aussi par note.</p>
+  <p>Prochaine étape (v2.0.0) : la billetterie VIP avec paiement en ligne, QR code et abonnement mensuel.</p>
+</div>
+
+</body>
+</html>

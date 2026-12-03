@@ -5,15 +5,27 @@
 {% block body %}
     <div class="page-head">
         <h1>Catalogue des films</h1>
-        <p class="lede">{{ movies|length }} films disponibles{% if currentCategory %} en {{ currentCategory.name }}{% endif %}</p>
+        <p class="lede">{{ movies|length }} films disponibles{% if currentCategory %} en {{ currentCategory.name }}{% endif %}{% if currentNote is not null %} notés {{ currentNote }}/5 ou plus{% endif %}</p>
     </div>
 
+    {% set noteParam = currentNote is not null ? {note: currentNote} : {} %}
     <nav aria-label="Filtrer par catégorie">
         <ul class="pieces">
-            <li><a href="{{ path('app_movie_index') }}"{% if not currentCategory %} aria-current="page"{% endif %}>Toutes</a></li>
+            <li><a href="{{ path('app_movie_index', noteParam) }}"{% if not currentCategory %} aria-current="page"{% endif %}>Toutes</a></li>
             {% for category in categories %}
                 {% set isCurrent = currentCategory and currentCategory.id == category.id %}
-                <li><a href="{{ path('app_movie_by_category', {id: category.id}) }}"{% if isCurrent %} aria-current="page"{% endif %}>{{ category.name }}</a></li>
+                <li><a href="{{ path('app_movie_by_category', {id: category.id}|merge(noteParam)) }}"{% if isCurrent %} aria-current="page"{% endif %}>{{ category.name }}</a></li>
+            {% endfor %}
+        </ul>
+    </nav>
+
+    {% set route = currentCategory ? 'app_movie_by_category' : 'app_movie_index' %}
+    {% set routeParams = currentCategory ? {id: currentCategory.id} : {} %}
+    <nav aria-label="Filtrer par note minimale" class="filter-note">
+        <ul class="pieces">
+            <li><a href="{{ path(route, routeParams) }}"{% if currentNote is null %} aria-current="true"{% endif %}>Toutes notes</a></li>
+            {% for n in [3, 4, 4.5] %}
+                <li><a href="{{ path(route, routeParams|merge({note: n})) }}"{% if currentNote == n %} aria-current="true"{% endif %}>{{ n }}+&nbsp;/5</a></li>
             {% endfor %}
         </ul>
     </nav>

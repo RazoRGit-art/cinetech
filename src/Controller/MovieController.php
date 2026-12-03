@@ -16,6 +16,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\CurrentUser;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
@@ -23,23 +24,33 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 final class MovieController extends AbstractController
 {
     #[Route('/catalogue', name: 'app_movie_index', methods: ['GET'])]
-    public function index(MovieRepository $movieRepository, CategoryRepository $categoryRepository): Response
-    {
-        return $this->render('movie/index.html.twig', [
-            'movies' => $movieRepository->findAllWithCategory(),
-            'categories' => $categoryRepository->findBy([], ['name' => 'ASC']),
-            'currentCategory' => null,
-        ]);
+    public function index(
+        MovieRepository $movieRepository,
+        CategoryRepository $categoryRepository,
+        // ?note=4 : note minimale, validée entre 0 et 5 (404 sinon).
+        #[MapQueryParameter(options: ['min_range' => 0, 'max_range' => 5])] ?float $note = null,
+    ): Response {
+        return $this->renderCatalogue($movieRepository, $categoryRepository, null, $note);
     }
 
     // ValueResolver natif : {id} est converti en entité Category (404 automatique si absente).
     #[Route('/catalogue/categorie/{id}', name: 'app_movie_by_category', requirements: ['id' => '\d+'], methods: ['GET'])]
-    public function byCategory(Category $category, MovieRepository $movieRepository, CategoryRepository $categoryRepository): Response
+    public function byCategory(
+        Category $category,
+        MovieRepository $movieRepository,
+        CategoryRepository $categoryRepository,
+        #[MapQueryParameter(options: ['min_range' => 0, 'max_range' => 5])] ?float $note = null,
+    ): Response {
+        return $this->renderCatalogue($movieRepository, $categoryRepository, $category, $note);
+    }
+
+    private function renderCatalogue(MovieRepository $movieRepository, CategoryRepository $categoryRepository, ?Category $category, ?float $note): Response
     {
         return $this->render('movie/index.html.twig', [
-            'movies' => $movieRepository->findAllWithCategory($category),
+            'movies' => $movieRepository->findAllWithCategory($category, $note),
             'categories' => $categoryRepository->findBy([], ['name' => 'ASC']),
             'currentCategory' => $category,
+            'currentNote' => $note,
         ]);
     }
 

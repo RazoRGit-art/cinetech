@@ -3,8 +3,10 @@
     <nav aria-label="Navigation principale">
         <a href="{{ path('app_home') }}">Accueil</a>
         <a href="{{ path('app_movie_index') }}">Catalogue</a>
-        <a href="{{ path('app_movie_new') }}">Ajouter un film</a>
-        <a href="{{ path('app_category_index') }}">Gérer les catégories</a>
+        {% if is_granted('ROLE_ADMIN') %}
+            <a href="{{ path('app_movie_new') }}">Ajouter un film</a>
+            <a href="{{ path('app_category_index') }}">Gérer les catégories</a>
+        {% endif %}
         {% if app.user %}
             <a href="{{ path('app_watchlist_index') }}">Ma watchlist</a>
             {% set id = app.user.userIdentifier|split('@', 2) %}
